@@ -92,7 +92,7 @@ rb export-json                   # JSON export for the static site
 - `reports/party_summary_v1.csv` — D vs R party-level means and medians
 - `reports/permutation_party_term_v1.csv` — permutation test results with FDR q-values
 - `reports/scoreboard.md` — human-readable summary (sorted by q)
-- `site/data.json` — JSON bundle consumed by the static site
+- `site/data.json`: JSON bundle consumed by the static site, written by `rb export-json` and not tracked in git; release builds and weekly refreshes regenerate it
 - `site/index.html` — static scoreboard page
 
 ## BH-FDR validity under correlated metrics
@@ -119,7 +119,7 @@ well below the reported q-values.
 
 ## Chart screenshots
 
-Capture a metric's title and presidential-term chart with [Playwright](https://playwright.dev/python/). Run these commands from the repository root after installing the development dependencies with `uv sync --locked`:
+Capture a metric's title and presidential-term chart with [Playwright](https://playwright.dev/python/). Run these commands from the repository root after installing the development dependencies with `uv sync --locked` and generating `site/data.json` with the pipeline commands above:
 
 ```sh
 uv run --locked playwright install chromium
