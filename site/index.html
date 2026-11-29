@@ -431,9 +431,15 @@
     resizeFrame = requestAnimationFrame(fitColumns);
   }
 
+  // Build times are UTC ISO timestamps; show them as "Nov 29, 2026".
+  function formatDate(iso) {
+    var date = new Date(iso);
+    if (isNaN(date)) return iso || "";
+    return date.toLocaleDateString("en-US", {month: "short", day: "numeric", year: "numeric", timeZone: "UTC"});
+  }
+
   function render(data) {
-    var updated = data.updated || "";
-    status.textContent = "Updated: " + updated;
+    status.textContent = "Updated: " + formatDate(data.updated);
 
     metricsData = data.metrics || [];
     metricCount.textContent = String(metricsData.length);
@@ -511,7 +517,7 @@
     } else {
       info.appendChild(document.createTextNode("Development preview"));
     }
-    info.appendChild(document.createTextNode(" · Data updated " + provenance.generated_at.slice(0, 10) + " · "));
+    info.appendChild(document.createTextNode(" · Data updated " + formatDate(provenance.generated_at) + " · "));
     var sources = document.createElement("a");
     sources.href = "https://github.com/wakamex/redvsblue#sources-and-methodology";
     sources.textContent = "Sources and methodology";
